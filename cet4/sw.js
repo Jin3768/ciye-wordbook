@@ -1,10 +1,10 @@
 'use strict';
-const CACHE='cet4-pocket-modes-v3';
+const CACHE='cet4-pocket-details-v4';
 const HOME=new URL('./',self.registration.scope).href;
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const response=await fetch(new Request(HOME,{cache:'reload'}));
-    if(!response.ok||!(await response.clone().text()).includes('name="cet4-pocket" content="modes-v3"'))throw new Error('Offline copy incomplete');
+    if(!response.ok||!(await response.clone().text()).includes('name="cet4-pocket" content="details-v4"'))throw new Error('Offline copy incomplete');
     const cache=await caches.open(CACHE);
     await cache.put(HOME,response);
     await self.skipWaiting();
