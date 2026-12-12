@@ -1,10 +1,10 @@
 'use strict';
-const CACHE='cet4-pocket-cumulative-v2';
+const CACHE='cet4-pocket-modes-v3';
 const HOME=new URL('./',self.registration.scope).href;
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const response=await fetch(new Request(HOME,{cache:'reload'}));
-    if(!response.ok||!(await response.clone().text()).includes('name="cet4-pocket" content="cumulative-v2"'))throw new Error('Offline copy incomplete');
+    if(!response.ok||!(await response.clone().text()).includes('name="cet4-pocket" content="modes-v3"'))throw new Error('Offline copy incomplete');
     const cache=await caches.open(CACHE);
     await cache.put(HOME,response);
     await self.skipWaiting();
@@ -13,7 +13,7 @@ self.addEventListener('install',event=>{
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
     const oldKeys=await caches.keys();
-    const upgrade=oldKeys.includes('cet4-pocket-dec11-v1');
+    const upgrade=oldKeys.some(key=>key.startsWith('cet4-pocket-')&&key!==CACHE);
     for(const key of oldKeys)if(key.startsWith('cet4-pocket-')&&key!==CACHE)await caches.delete(key);
     await self.clients.claim();
     if(upgrade){
